@@ -2,13 +2,13 @@
 %html{lang: 'en'}
   %head
     %meta{charset: 'utf-8'}
-    %meta{name: 'viewport', content: 'width=device-width, initial-scale=1'}
     %title= "Rubik's Patterns"
-    %link{rel: 'stylesheet', type: 'text/css', href: '/vendor/bootstrap/bootstrap.min.css'}
-    %link{rel: 'stylesheet', type: 'text/css', href: '/vendor/bootstrap-icons/bootstrap-icons.min.css'}
     %link{rel: 'stylesheet', type: 'text/css', href: '/stylesheets/styles.css'}
     %link{rel: 'stylesheet', type: 'text/css', href: '/stylesheets/rubik.css'}
+    %link{rel: 'stylesheet', type: 'text/css', href: '/vendor/bootstrap/bootstrap.min.css'}
+    %link{rel: 'stylesheet', type: 'text/css', href: '/vendor/bootstrap-icons/bootstrap-icons.min.css'}
     %script{type: 'module', src: '/javascripts/app.js'}
   %body.app-content{data: {patterns_url: settings.patterns_url}}
     .container-fluid
-      != yield
+      .col-12
+        != yield

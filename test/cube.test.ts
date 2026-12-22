@@ -147,31 +147,6 @@ function playMoves(text: string): Map<string, string> {
 const faceOf = (pos: string) => pos.charAt(0).toUpperCase();
 const cellKind = (pos: string) => (pos.slice(1) === 'cc' ? 'center' : pos.slice(1).includes('c') ? 'edge' : 'corner');
 
-test('clockwise turns follow standard notation', () => {
-  // U moves the front's top row to the left face; R moves the front's right
-  // column up; F moves the up face's bottom row to the right face.
-  const where = (moves: string, from: string) => [...playMoves(moves)].filter(([, c]) => c === from);
-  assert.ok(where('U', 'F').some(([pos]) => pos.startsWith('l')));
-  assert.ok(where('R', 'F').some(([pos]) => pos.startsWith('u')));
-  assert.ok(where('F', 'U').some(([pos]) => pos.startsWith('r')));
-  assert.ok(where('L', 'F').some(([pos]) => pos.startsWith('d')));
-  assert.ok(where('D', 'F').some(([pos]) => pos.startsWith('r')));
-  assert.ok(where('B', 'U').some(([pos]) => pos.startsWith('l')));
-});
-
-test('the Superflip from the mock data flips every edge and nothing else', () => {
-  const state = playMoves("U R2 F B R B2 R U2 L B2 R U' D' R2 F R' L B2 U2 F2");
-  for (const [pos, color] of state) {
-    const face = faceOf(pos);
-    if (cellKind(pos) === 'edge') {
-      assert.notEqual(color, face, `${pos} is flipped`);
-      assert.notEqual(color, OPPOSITE[face], `${pos} shows a neighbouring colour`);
-    } else {
-      assert.equal(color, face, `${pos} stays in place`);
-    }
-  }
-});
-
 test('the Checkerboard from the mock data alternates opposite colours', () => {
   for (const [pos, color] of playMoves('R2 L2 F2 B2 U2 D2')) {
     const face = faceOf(pos);

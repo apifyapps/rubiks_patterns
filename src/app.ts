@@ -1,3 +1,5 @@
+// The page's behaviour, ported from the original app.js (jQuery and
+// Underscore) with the same behaviour.
 import { Rubik } from './cube/rubik.ts';
 import { jsonp } from './jsonp.ts';
 import { type Pattern, parsePatterns, toMovement } from './patterns.ts';
@@ -12,69 +14,70 @@ function element<T extends HTMLElement>(selector: string): T {
   return found;
 }
 
-function fillPatterns(select: HTMLSelectElement): void {
-  const placeholder = new Option('Select Pattern', '');
-  select.replaceChildren(placeholder, ...patterns.map((pattern, index) => new Option(pattern.name, String(index))));
-}
-
-function displayCurrentMoves(movesEl: HTMLElement, play: HTMLElement): void {
-  movesEl.replaceChildren(
-    ...currentMoves.map((move) => {
-      const span = document.createElement('span');
-      span.textContent = move;
-      if (!toMovement(move)) span.classList.add('unsupported');
-      return span;
-    }),
-  );
-  play.classList.toggle('btn-success', currentMoves.length > 0);
-}
-
-function markActiveMove(movesEl: HTMLElement): void {
-  movesEl.querySelectorAll('.active').forEach((el) => el.classList.remove('active'));
-  movesEl.children[currentMoveIndex]?.classList.add('active');
-}
-
 function start(): void {
-  const cube = new Rubik({ rotationActiveClass: 'btn-danger' });
-  cube.run();
-  // Handy for trying moves from the browser console.
+  const cube = new Rubik();
   (window as unknown as { cube: Rubik }).cube = cube;
+  cube.run();
 
   const select = element<HTMLSelectElement>('#patternName');
   const movesEl = element<HTMLElement>('.moves');
   const play = element<HTMLElement>('.play');
-  const status = element<HTMLElement>('#patterns-status');
 
-  select.addEventListener('change', () => {
-    const pattern = select.value === '' ? undefined : patterns[Number(select.value)];
-    currentMoves = pattern?.moves ?? [];
-    currentMoveIndex = 0;
-    displayCurrentMoves(movesEl, play);
-  });
+  const fillPatterns = () => {
+    select.replaceChildren(
+      new Option('Select Pattern'),
+      ...patterns.map((pattern, index) => new Option(pattern.name, String(index))),
+    );
+  };
 
-  play.addEventListener('click', (event) => {
-    event.preventDefault();
-    if (currentMoveIndex >= currentMoves.length || cube.moving) return;
+  const resetActiveMove = () => {
+    movesEl.querySelectorAll('.active').forEach((el) => el.classList.remove('active'));
+  };
 
-    const movement = toMovement(currentMoves[currentMoveIndex]!);
-    if (movement && !cube.move(movement)) return;
-    markActiveMove(movesEl);
-    currentMoveIndex++;
-    if (currentMoveIndex === currentMoves.length) play.classList.remove('btn-success');
-  });
+  const displayCurrentMoves = () => {
+    resetActiveMove();
+    movesEl.replaceChildren(
+      ...currentMoves.map((move) => {
+        const span = document.createElement('span');
+        span.textContent = move;
+        return span;
+      }),
+    );
+    play.classList.add('btn-success');
+  };
 
-  const source = document.body.dataset.patternsUrl ?? '';
-  status.textContent = 'Loading patterns…';
-  jsonp(source)
+  jsonp(document.body.dataset.patternsUrl ?? '')
     .then((payload) => {
       patterns = parsePatterns(payload);
-      fillPatterns(select);
-      status.textContent = '';
+      fillPatterns();
     })
-    .catch((error: unknown) => {
-      console.error(error);
-      status.textContent = `Couldn't load the patterns from ${source}. The source may be offline.`;
-    });
+    .catch((error: unknown) => console.error(error));
+
+  element<HTMLElement>('#rotation').addEventListener('click', function (this: HTMLElement) {
+    this.classList.toggle('btn-danger');
+  });
+
+  select.addEventListener('change', () => {
+    currentMoveIndex = 0;
+    currentMoves = patterns[Number(select.value)]?.moves ?? [];
+    displayCurrentMoves();
+  });
+
+  play.addEventListener('click', () => {
+    if (currentMoveIndex < currentMoves.length) {
+      // As before, a move the cube doesn't know stops playback here, and a
+      // move pressed while the cube is still turning is passed over.
+      const movement = toMovement(currentMoves[currentMoveIndex]!);
+      if (!movement) return;
+      cube.move(movement);
+      resetActiveMove();
+      movesEl.children[currentMoveIndex]?.classList.add('active');
+      currentMoveIndex++;
+    }
+    if (currentMoveIndex === currentMoves.length) {
+      play.classList.remove('btn-success');
+    }
+  });
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

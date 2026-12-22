@@ -1,46 +1,51 @@
 .content
-  .row.align-items-center
-    .col-md-8.title
-      Rubik's Patterns:
-      %select#patternName.form-select.d-inline-block.w-auto{'aria-label': 'Pattern'}
-        %option{value: ''} Select Pattern
   .row
-    .col-md-6.caption
+    .col-md-8.title
+      Rubik's Patterns : 
+      %span
+        %select#patternName.form-select.d-inline-block.w-auto
+  .row
+    .col-md-4.caption
       Built with
-      %a{href: 'http://html5rubik.com/', target: '_blank', rel: 'noopener'}
+      %a{href: "http://html5rubik.com/", target: '_blank'}
         HTML5 Rubik
       (by
-      %a{href: 'https://twitter.com/diervo', target: '_blank', rel: 'noopener'}
+      %a{href: "https://twitter.com/diervo", target: "_blank"}
         @diervo
       )
       and
-      %a{href: 'http://apify.heroku.com/resources/4ff1f424b820e40001000003', target: '_blank', rel: 'noopener'}
+      %a{href: "http://apify.heroku.com/resources/4ff1f424b820e40001000003", target: '_blank'}
         APIfy.
   .row
-    %p#patterns-status.text-muted{role: 'status'}
+    &nbsp;
   .row
     %h1.moves
   .row
     %section#main
       #cube-controls
-        %a.btn.btn-outline-secondary.undo{href: '#', style: 'display: none'}
+        %a.btn.btn-outline-secondary.undo{href: '#', style: "display: none"}
           %i.bi.bi-arrow-left-circle
           Undo
-        %a.btn.btn-outline-secondary.redo{href: '#', style: 'display: none'}
+        %a.btn.btn-outline-secondary.redo{href: '#', style: "display: none"}
           %i.bi.bi-arrow-right-circle
           Redo
         %a.btn.btn-primary.solve{href: '#'}
           Reset
-        %a.btn.btn-outline-secondary.rotate#rotation{href: '#', title: 'Drag to rotate the whole cube (or press R)'}
+        %a.btn.btn-outline-secondary.rotate#rotation{href: '#'}
           Rotate
         %a.btn.btn-outline-secondary.play{href: '#'}
           Move
+    %br
+    %br
+    %br
+  .row
+    &nbsp;
   .row
     %section#rubik
       #cube-container
         #cube-viewport
           #cube
-            <div class="utl cubie up LM UE BS"><div><span>U1</span></div></div>
+            <div class="utl cubie up LM UE BS"><div><span>U1</span></div></div> 
             <div class="ucl cubie up LM UE CS"><div><span>U2</span></div></div>
             <div class="ubl cubie up LM UE FS"><div><span>U3</span></div></div>
             <div class="utc cubie up CM UE BS"><div><span>U4</span></div></div>
@@ -72,10 +77,10 @@
             <div class="bbl cubie back LM UE BS"><div><span>B3</span></div></div>
             <div class="btc cubie back CM DE BS"><div><span>B4</span></div></div>
             <div class="bcc cubie back CM CE BS"><div><span>B5</span></div></div>
-            <div class="bbc cubie back CM UE BS"><div><span>B6</span></div></div>
+            <div class="bbc cubie back CM UE BS"><div><span>B6</span></div></div> 
             <div class="btr cubie back RM DE BS"><div><span>B7</span></div></div>
             <div class="bcr cubie back RM CE BS"><div><span>B8</span></div></div>
-            <div class="bbr cubie back RM UE BS"><div><span>B9</span></div></div>
+            <div class="bbr cubie back RM UE BS"><div><span>B9</span></div></div> 
             <div class="ltl cubie left LM UE BS"><div><span>L1</span></div></div>
             <div class="lcl cubie left LM CE BS"><div><span>L2</span></div></div>
             <div class="lbl cubie left LM DE BS"><div><span>L3</span></div></div>

@@ -19,5 +19,6 @@ The move sequences are public pattern recipes taken from:
   Cata's Serpent, Diagonal Minority Cross, Four Spots.
 
 The Superflip moves are split over two lines, as scraped data often was, and
-the last pattern uses slice moves the cube can't play, so the app's handling
-of both is exercised.
+the last pattern uses slice moves the cube can't play (playback stops at its
+first move, as the app always did), so the app's handling of both is
+exercised.
