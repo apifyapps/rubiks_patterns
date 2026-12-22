@@ -1,13 +1,39 @@
 .app-content {
   font-family: Helvetica, sans-serif;
 }
-.title{
+.title {
   padding: 10px;
   font-size: 20px;
 }
-.caption{
+.caption {
   margin-left: 20px;
 }
-.moves .active {
-  color: #0066FF;
+.moves {
+  min-height: 1.2em;
+
+  span {
+    margin-right: 0.35em;
+  }
+  .active {
+    color: #0066FF;
+  }
+  // Notation the cube can't play (slice moves, rotations); skipped by Move.
+  .unsupported {
+    color: #999;
+    text-decoration: line-through;
+  }
+}
+#cube-controls .btn {
+  margin-right: 4px;
+}
+#rubik {
+  position: relative;
+  min-height: 560px;
+  padding: 140px 0 0 120px;
+}
+// Bootstrap 5 makes everything border-box; the cube's 3D layout was drawn
+// for the browser default.
+#cube,
+#cube * {
+  box-sizing: content-box;
 }
