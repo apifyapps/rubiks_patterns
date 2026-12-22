@@ -1,0 +1,18 @@
+[
+  {"pattern": "Checkerboard"},
+  {"pattern": "R2 L2 F2 B2 U2 D2"},
+  {"pattern": "Perpendicular Lines"},
+  {"pattern": "U2 L2 B2 U2 L2 U2"},
+  {"pattern": "Superflip"},
+  {"pattern": "U R2 F B R B2 R U2 L B2 R\n          U' D' R2 F R' L B2 U2 F2"},
+  {"pattern": "Speedsolving.com Logo"},
+  {"pattern": "U2 B2 U2 B2 L R F2 D2 F2 U2 L' R'"},
+  {"pattern": "The Cyclone"},
+  {"pattern": "L2 D2 B2 R2 D2 B2 L2 D U' L' D U F2 L R B F D' L' R'"},
+  {"pattern": "Cata's Serpent"},
+  {"pattern": "R2 F2 U' D' B2 L2 F2 L2 U D R2 F2 U2 F2 U2 F2 B2 U2 F2 D2"},
+  {"pattern": "Diagonal Minority Cross"},
+  {"pattern": "R2 F U2 F2 D R2 B2 U2 F2 R2 B' U2 R2 B2 D L2 U2 F2 D2"},
+  {"pattern": "Four Spots (slice moves, not playable)"},
+  {"pattern": "M2 E M2 E'"}
+]

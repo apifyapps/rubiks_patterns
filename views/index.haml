@@ -1,11 +1,11 @@
 .content
   .row
-    .span8.title
+    .col-md-8.title
       Rubik's Patterns : 
       %span
-        %select#patternName
+        %select#patternName.form-select.d-inline-block.w-auto
   .row
-    .span4.caption
+    .col-md-4.caption
       Built with
       %a{href: "http://html5rubik.com/", target: '_blank'}
         HTML5 Rubik
@@ -23,17 +23,17 @@
   .row
     %section#main
       #cube-controls
-        %a.btn.undo{href: '#', style: "display: none"}
-          %i.icon-circle-arrow-left
+        %a.btn.btn-outline-secondary.undo{href: '#', style: "display: none"}
+          %i.bi.bi-arrow-left-circle
           Undo
-        %a.btn.redo{href: '#', style: "display: none"}
-          %i.icon-circle-arrow-right
+        %a.btn.btn-outline-secondary.redo{href: '#', style: "display: none"}
+          %i.bi.bi-arrow-right-circle
           Redo
         %a.btn.btn-primary.solve{href: '#'}
           Reset
-        %a.btn.rotate#rotation{href: '#'}
+        %a.btn.btn-outline-secondary.rotate#rotation{href: '#'}
           Rotate
-        %a.btn.play{href: '#'}
+        %a.btn.btn-outline-secondary.play{href: '#'}
           Move
     %br
     %br
@@ -99,8 +99,3 @@
             <div class="rtr cubie right RM UE BS"><div><span>R7</span></div></div>
             <div class="rcr cubie right RM CE BS"><div><span>R8</span></div></div>
             <div class="rbr cubie right RM DE BS"><div><span>R9</span></div></div>
-    %script
-      YUI().use('node','rubik',function(Y){
-      var cube = window.cube = new Y.Rubik();
-      cube.run();    
-      });

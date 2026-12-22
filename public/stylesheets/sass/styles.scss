@@ -11,3 +11,9 @@
 .moves .active {
   color: #0066FF;
 }
+// Bootstrap 5 makes every element border-box; Bootstrap 2, which the cube
+// was drawn with, left the browser default. Keep the cube's sizes as they were.
+#cube,
+#cube * {
+  box-sizing: content-box;
+}

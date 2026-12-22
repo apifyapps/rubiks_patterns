@@ -1,18 +1,191 @@
 GEM
-  remote: http://rubygems.org/
+  remote: https://rubygems.org/
   specs:
-    haml (3.1.3)
-    rack (1.4.1)
-    sass (3.1.19)
-    sinatra (1.2.7)
-      rack (~> 1.1)
-      tilt (< 2.0, >= 1.2.2)
-    tilt (1.3.3)
+    base64 (0.3.0)
+    drb (2.3.0)
+    google-protobuf (4.37.1)
+      rake (~> 13.3)
+    google-protobuf (4.37.1-aarch64-linux-gnu)
+      rake (~> 13.3)
+    google-protobuf (4.37.1-aarch64-linux-musl)
+      rake (~> 13.3)
+    google-protobuf (4.37.1-arm64-darwin)
+      rake (~> 13.3)
+    google-protobuf (4.37.1-x86-linux-gnu)
+      rake (~> 13.3)
+    google-protobuf (4.37.1-x86-linux-musl)
+      rake (~> 13.3)
+    google-protobuf (4.37.1-x86_64-darwin)
+      rake (~> 13.3)
+    google-protobuf (4.37.1-x86_64-linux-gnu)
+      rake (~> 13.3)
+    google-protobuf (4.37.1-x86_64-linux-musl)
+      rake (~> 13.3)
+    haml (7.5.2)
+      prism (>= 1.1.0)
+      temple (>= 0.8.2)
+      thor
+      tilt
+    logger (1.7.0)
+    minitest (6.1.0)
+      drb (~> 2.0)
+      prism (>= 1.5, < 3)
+    mustermann (3.1.1)
+    nio4r (2.7.5)
+    prism (2.3.0)
+    prism (2.3.0-aarch64-linux-gnu)
+    prism (2.3.0-aarch64-linux-musl)
+    prism (2.3.0-arm-linux-gnu)
+    prism (2.3.0-arm-linux-musl)
+    prism (2.3.0-arm64-darwin)
+    prism (2.3.0-x86_64-darwin)
+    prism (2.3.0-x86_64-linux-gnu)
+    prism (2.3.0-x86_64-linux-musl)
+    puma (8.2.0)
+      nio4r (~> 2.0)
+    rack (3.2.9)
+    rack-protection (4.2.2)
+      base64 (>= 0.1.0)
+      logger (>= 1.6.0)
+      rack (>= 3.0.0, < 4)
+    rack-session (2.1.2)
+      base64 (>= 0.1.0)
+      rack (>= 3.0.0)
+    rack-test (2.3.0)
+      rack (>= 1.3)
+    rackup (2.3.1)
+      rack (>= 3)
+    rake (13.4.2)
+    sass-embedded (2.3.0)
+      google-protobuf (~> 4.31)
+      rake (~> 13.3)
+    sass-embedded (2.3.0-aarch64-linux-android)
+      google-protobuf (~> 4.31)
+    sass-embedded (2.3.0-aarch64-linux-gnu)
+      google-protobuf (~> 4.31)
+    sass-embedded (2.3.0-aarch64-linux-musl)
+      google-protobuf (~> 4.31)
+    sass-embedded (2.3.0-arm-linux-androideabi)
+      google-protobuf (~> 4.31)
+    sass-embedded (2.3.0-arm-linux-gnueabihf)
+      google-protobuf (~> 4.31)
+    sass-embedded (2.3.0-arm-linux-musleabihf)
+      google-protobuf (~> 4.31)
+    sass-embedded (2.3.0-arm64-darwin)
+      google-protobuf (~> 4.31)
+    sass-embedded (2.3.0-riscv64-linux-android)
+      google-protobuf (~> 4.31)
+    sass-embedded (2.3.0-riscv64-linux-gnu)
+      google-protobuf (~> 4.31)
+    sass-embedded (2.3.0-riscv64-linux-musl)
+      google-protobuf (~> 4.31)
+    sass-embedded (2.3.0-x86_64-darwin)
+      google-protobuf (~> 4.31)
+    sass-embedded (2.3.0-x86_64-linux-android)
+      google-protobuf (~> 4.31)
+    sass-embedded (2.3.0-x86_64-linux-gnu)
+      google-protobuf (~> 4.31)
+    sass-embedded (2.3.0-x86_64-linux-musl)
+      google-protobuf (~> 4.31)
+    sinatra (4.2.2)
+      logger (>= 1.6.0)
+      mustermann (~> 3.0)
+      rack (>= 3.0.0, < 4)
+      rack-protection (= 4.2.2)
+      rack-session (>= 2.0.0, < 3)
+      tilt (~> 2.0)
+    temple (0.10.7)
+    thor (1.5.0)
+    tilt (2.10.0)
 
 PLATFORMS
+  aarch64-linux
+  aarch64-linux-android
+  aarch64-linux-gnu
+  aarch64-linux-musl
+  arm-linux-androideabi
+  arm-linux-gnu
+  arm-linux-gnueabihf
+  arm-linux-musl
+  arm-linux-musleabihf
+  arm64-darwin
+  riscv64-linux-android
+  riscv64-linux-gnu
+  riscv64-linux-musl
   ruby
+  x86-linux-gnu
+  x86-linux-musl
+  x86_64-darwin
+  x86_64-linux-android
+  x86_64-linux-gnu
+  x86_64-linux-musl
 
 DEPENDENCIES
-  haml
-  sass
-  sinatra
+  haml (~> 7.5)
+  minitest (~> 6.1)
+  puma (~> 8.2)
+  rack-test (~> 2.3)
+  rackup (~> 2.3)
+  rake (~> 13.4)
+  sass-embedded (~> 2.3)
+  sinatra (~> 4.2)
+
+CHECKSUMS
+  base64 (0.3.0) sha256=27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b
+  bundler (4.0.18) sha256=02d9a17429de1847b4e0c9f27a9ee4b20c0a74c0a641b4e77195d6019e3618ac
+  drb (2.3.0) sha256=f9565086a6f73af41499c3ccc051dc5211a8e085816eaae61802105cb42e6118
+  google-protobuf (4.37.1) sha256=51d3eb0a10ca20ce61eb2eaafcf6a0c8c506e0ae6952dc81bf7ba9ff9532f48a
+  google-protobuf (4.37.1-aarch64-linux-gnu) sha256=ad28eda4f9c6003536961cdcc36142e8256a8cd5f278133249c40b920ca3b967
+  google-protobuf (4.37.1-aarch64-linux-musl) sha256=c453e2fe14d559e6fdc80898f9f1e3e0087fd53879b1eafb020a1af37639e891
+  google-protobuf (4.37.1-arm64-darwin) sha256=b207b982ccd6faadf6b9b06273b71e0eefac67532f744c9596a66cf2b2488c5c
+  google-protobuf (4.37.1-x86-linux-gnu) sha256=8697ec8f0065246577a12522722bd62be04586642014bef2ae4048459ea8fb88
+  google-protobuf (4.37.1-x86-linux-musl) sha256=b64a768d7f7bb3b2295b24fff70fe91f6a870911bf0c60958efc3053477c9928
+  google-protobuf (4.37.1-x86_64-darwin) sha256=d2bfc180494ff4a0243533359176c775c2ecf91332bc3dfe6c371a2131b26c18
+  google-protobuf (4.37.1-x86_64-linux-gnu) sha256=dbfec358670257ab0aa7f4455404e88b5253d592af8c84b8243161d7d420c1ea
+  google-protobuf (4.37.1-x86_64-linux-musl) sha256=4d4aecac0da770ca5ac7dbd8732c64d7dc2d1d9a1a4f811e4f22bb7b1794cafb
+  haml (7.5.2) sha256=fcef494c3c5f173f5b38338b1ade7e65b1de37194919b901f047cac76f370d42
+  logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
+  minitest (6.1.0) sha256=ff373595aa8888631e8a5463986a76b3845346ae6d7fa46e139c1633d418076e
+  mustermann (3.1.1) sha256=4c6170c7234d5499c345562ba7c7dfe73e1754286dcc1abb053064d66a127198
+  nio4r (2.7.5) sha256=6c90168e48fb5f8e768419c93abb94ba2b892a1d0602cb06eef16d8b7df1dca1
+  prism (2.3.0) sha256=1a12f07cfc8627ae13036759d3b02347752badaadd596a2e98b88d12f38d3ad3
+  prism (2.3.0-aarch64-linux-gnu) sha256=ff27b3b05bed81018e58ea5f2ecf581105e1e674364317e917546146d559a4d6
+  prism (2.3.0-aarch64-linux-musl) sha256=db53559b8d4ae4c750155a6a5832ebab2ed8ca39733b7aadf8faeab87688ba70
+  prism (2.3.0-arm-linux-gnu) sha256=d44b027baa19e08054759e30b31aff621e369d38c8f4e17653c782c965f1915f
+  prism (2.3.0-arm-linux-musl) sha256=63dbff22557be6207a279a521569f9a1eeac9b75bf65492405cf63df3df6ce5a
+  prism (2.3.0-arm64-darwin) sha256=eb3e9d3553ab777df9551da6f98490b5235f3823ad42dc8704a58c007bd32c04
+  prism (2.3.0-x86_64-darwin) sha256=0d4c420f30979e0f4596f154627b8b869df1e0a01676887059185c227463ab78
+  prism (2.3.0-x86_64-linux-gnu) sha256=c8773b11d91c60c8dd93d5933fe964cea754b0450dfa968456fa559bb8653839
+  prism (2.3.0-x86_64-linux-musl) sha256=e431e11aa598aef88563449db6f58bb60217634be1721f662af8d8a3e4d4261c
+  puma (8.2.0) sha256=236da0618bbdfeca3e386cbe62ec186f712ec6f1227a8569a531392dcd9f8fde
+  rack (3.2.9) sha256=8235c1d08f0c461bedcff4413bbeba888173e5b09e1332ae951c98f0ee460dcc
+  rack-protection (4.2.2) sha256=0e75764dae462c4041544452ce568bb1f1ced556b791cd32ac479d0781065a99
+  rack-session (2.1.2) sha256=595434f8c0c3473ae7d7ac56ecda6cc6dfd9d37c0b2b5255330aa1576967ffe8
+  rack-test (2.3.0) sha256=b118d177cc002c572fc1b6fd8d19c9ed5881a36e8d6f689f9e618f9f861241e8
+  rackup (2.3.1) sha256=6c79c26753778e90983761d677a48937ee3192b3ffef6bc963c0950f94688868
+  rake (13.4.2) sha256=cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701
+  sass-embedded (2.3.0) sha256=a65773a69a9345921ff939b7b6c22c53dfee9f3c74a8007260299aa6866b182c
+  sass-embedded (2.3.0-aarch64-linux-android) sha256=2709e505f0f2e840022c5652172e4a6dd89ef5bdd802baafcc29a759c13d42e2
+  sass-embedded (2.3.0-aarch64-linux-gnu) sha256=1dd6d259b2676782f1acf29cee441f8c82f99e4616fe46feaa0704b93b77e93c
+  sass-embedded (2.3.0-aarch64-linux-musl) sha256=371313b1a02c4ed5c67dd56238b2ebaad83af16dba94a6b771b1fbaa2ee6fecc
+  sass-embedded (2.3.0-arm-linux-androideabi) sha256=a81c8e5b662f6ba010da83fc8d81a4d909acfdd7566594e5c9bb6255b842bb7e
+  sass-embedded (2.3.0-arm-linux-gnueabihf) sha256=f385cffbd86844dbd9c256cb1788d26ca66770853daef35bf92b836f5016d11b
+  sass-embedded (2.3.0-arm-linux-musleabihf) sha256=ccbe48eb13e83abe1630bdea1e7fcff57d3784b0ae9eea0672ff335c08d555c0
+  sass-embedded (2.3.0-arm64-darwin) sha256=911f30060db731307735f4c65837f05866e907fbc2144eb0f31c67eb9e371296
+  sass-embedded (2.3.0-riscv64-linux-android) sha256=c7c544ada64c07fa8d54f8b9ccb13f21507e87011982b698d9aba568d065ba8f
+  sass-embedded (2.3.0-riscv64-linux-gnu) sha256=eed21b3f21e51b4836d964c4ed5044feb283763131de6ffb5719535c18258a3c
+  sass-embedded (2.3.0-riscv64-linux-musl) sha256=5dcf863b7e0f0933df2f0a99afeaa6ee1dc83176c0c1076a04f214527f4c3c67
+  sass-embedded (2.3.0-x86_64-darwin) sha256=af28a2d212caa0e7232808f63f91f82a1594c3793ef198df29ea492d9dde771d
+  sass-embedded (2.3.0-x86_64-linux-android) sha256=4f66f30eafc5478c772ca70b56a182a3403083bad7f866ad629ddd7ca9aaa00f
+  sass-embedded (2.3.0-x86_64-linux-gnu) sha256=492511e6bec4367f214a821e39a26d545c9047b5dafb10dfa03adef533e76780
+  sass-embedded (2.3.0-x86_64-linux-musl) sha256=8acd1088db72868a1c23cd249bfa5b9fb82bdf1920b1cbda70a64c02c9e95bdc
+  sinatra (4.2.2) sha256=3a0e63c600eb65d7ad6fa0d597a9533f2870d1862cc63ab7b0f7f0ad449ad42f
+  temple (0.10.7) sha256=369fe560adb6534674ce232899c2232df614bcb29c5359b05efedff7a57ed9c0
+  thor (1.5.0) sha256=e3a9e55fe857e44859ce104a84675ab6e8cd59c650a49106a05f55f136425e73
+  tilt (2.10.0) sha256=b8c832e193e7e1c70a05d1c7154702499982d383c510c89d53127be468bba4f7
+
+RUBY VERSION
+  ruby 4.0.10
+
+BUNDLED WITH
+  4.0.18
